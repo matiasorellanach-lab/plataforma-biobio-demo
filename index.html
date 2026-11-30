@@ -2090,7 +2090,7 @@ section { scroll-margin-top: 80px; }
   .sx-bar-row{ grid-template-columns:80px 1fr 50px; }
 }
 
-/* ══════════ v2 · ARQUITECTURA MULTIPÁGINA (Informe InvestChile) ══════════ */
+/* ══════════ v2 · ARQUITECTURA MULTIPÁGINA ══════════ */
 .page:not(.is-active){ height:0; overflow:hidden; visibility:hidden; }
 .nav-links a.active{ color: var(--azul-prof); }
 .nav-cta{ margin-left:8px; flex-shrink:0; font-size:13px; font-weight:600; padding:10px 16px; border-radius:999px; background:var(--azul-prof); color:#fff; transition:background .2s; white-space:nowrap; }
@@ -2358,15 +2358,6 @@ section { scroll-margin-top: 80px; }
 @media (max-width:900px){ .iv-contact-grid{ grid-template-columns:1fr; } }
 @media (max-width:520px){ .iv-form .f2{ grid-template-columns:1fr; } .iv-form{ padding:20px; } }
 
-/* ── Modo revisión: notas del informe ── */
-.rev, .rev-only{ display:none !important; }
-body.review .rev{ display:block !important; }
-body.review .rev-only{ display:block !important; }
-.rev{ position:relative; z-index:3; margin:22px 0; background:#FFF8DB; border:1px solid #F2D16B; border-left:4px solid #E0A800; border-radius:10px; padding:12px 16px; font-size:13px; line-height:1.55; color:#5A4500; }
-.rev b{ display:block; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#8A6A00; margin-bottom:3px; }
-.rev-btn{ position:fixed; left:18px; bottom:18px; z-index:300; background:#FFF8DB; color:#5A4500; border:1px solid #E0A800; border-radius:999px; padding:10px 16px; font-size:13px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,.15); }
-.rev-btn::before{ content:'✎ '; }
-body.review .rev-btn{ background:#E0A800; color:#fff; }
 @supports (grid-template-rows: subgrid){
   .iv-grid .opp{ display:grid; grid-template-rows:subgrid; grid-row:span 5; row-gap:0; }
   .iv-grid .opp h4{ min-height:0; }
@@ -2376,29 +2367,7 @@ body.review .rev-btn{ background:#E0A800; color:#fff; }
 .iv-grid .opp-btn{ justify-self:start; align-self:end; }
 
 /* ══════════ v3 · InvestBiobío profundizado ══════════ */
-.rev-only-grid, .rev-only-flex, .rev-col{ display:none !important; }
-body.review .rev-only-grid{ display:grid !important; }
-body.review .rev-only-flex{ display:flex !important; }
-body.review .rev-col{ display:block !important; }
-body.review .iv-impl.rev-only{ display:block !important; }
 
-/* Matriz de implementación */
-.iv-impl{ background:#FFF8DB; border-bottom:1px solid #F2D16B; padding:110px var(--pad-x) 48px; }
-.iv-impl-h{ display:flex; justify-content:space-between; gap:32px; align-items:flex-end; flex-wrap:wrap; margin-bottom:22px; }
-.iv-impl .lab{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8A6A00; font-weight:700; }
-.iv-impl h2{ font-family:var(--serif); font-size:clamp(26px,3vw,36px); color:#3D2F00; font-weight:500; margin:6px 0 8px; }
-.iv-impl p{ color:#5A4500; font-size:14.5px; max-width:70ch; }
-.iv-impl-score{ display:grid; grid-template-columns:auto 1fr; gap:2px 10px; align-items:baseline; }
-.iv-impl-score b{ font-family:var(--serif); font-size:30px; color:#3D2F00; }
-.iv-impl-score span{ font-size:13px; color:#5A4500; }
-.iv-impl-t{ background:#fff; border:1px solid #F2D16B; border-radius:14px; overflow:hidden; }
-.im{ display:grid; grid-template-columns:44px 1.1fr 2fr 1.6fr 1fr; border-top:1px solid #F5E6B0; }
-.im > div{ padding:11px 14px; font-size:13px; line-height:1.45; color:#3D2F00; }
-.im.h{ border-top:0; background:#FCEFC0; }
-.im.h > div{ font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:#8A6A00; }
-.im .sec{ font-weight:700; color:#8A6A00; }
-.im .t{ font-weight:600; }
-.im .pend{ color:#9A5B00; }
 @media (max-width:900px){ .im{ grid-template-columns:44px 1fr; } .im > div:nth-child(n+3){ grid-column:2; padding-top:0; } .im.h{ display:none; } }
 
 /* Propuesta de valor */
@@ -2476,15 +2445,13 @@ body.review .iv-impl.rev-only{ display:block !important; }
 /* Servicios y articulación */
 .iv-svc{ border:1px solid var(--gris-linea); border-radius:14px; overflow:hidden; }
 .sv{ display:grid; grid-template-columns:1.3fr 2fr 1.1fr; border-top:1px solid var(--gris-linea); align-items:start; }
-body.review .sv{ grid-template-columns:1.3fr 2fr 1.1fr .8fr 1.1fr; }
 .sv > div{ padding:13px 16px; font-size:14px; line-height:1.5; }
 .sv.h{ border-top:0; background:var(--gris-fondo); }
 .sv.h > div{ font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--gris-medio); font-weight:700; }
 .sv .n{ font-weight:600; color:var(--azul-noche); }
-.sv.rev-only-grid{ background:#FFFBEA; }
 .tbdt{ color:#9A5B00; }
 .iv-svc-note{ font-size:13px; color:var(--gris-medio); margin-top:10px; }
-@media (max-width:760px){ .sv, body.review .sv{ grid-template-columns:1fr; } .sv.h{ display:none !important; } .sv > div{ padding:4px 16px; } .sv > div:first-child{ padding-top:14px; } .sv > div:last-child{ padding-bottom:14px; } }
+@media (max-width:760px){ .sv{ grid-template-columns:1fr; } .sv.h{ display:none !important; } .sv > div{ padding:4px 16px; } .sv > div:first-child{ padding-top:14px; } .sv > div:last-child{ padding-bottom:14px; } }
 .iv-flow{ display:grid; grid-template-columns:1fr 36px 1.25fr 36px 1fr; grid-template-rows:auto 34px auto; align-items:stretch; }
 .iv-flow > div > b{ display:block; font-size:14.5px; color:var(--azul-noche); }
 .iv-flow > div > span{ display:block; font-size:12.5px; color:var(--gris-medio); margin-top:4px; line-height:1.4; }
@@ -2771,14 +2738,13 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
 </section>
 
 
-<!-- RELATO GENERAL (Informe §1) -->
+<!-- RELATO GENERAL -->
 <section class="relato" id="relato">
   <div class="relato-in">
     <div>
       <span class="s-eye" data-en="Biobío, Chile">Biobío, Chile</span>
       <h2 data-en="The industrial, port and knowledge platform of <em>south-central Chile</em>.">La plataforma industrial, portuaria y de conocimiento <em>del centro-sur de Chile</em>.</h2>
       <p data-en="Biobío combines the country’s second-largest industrial base, a multi-port system that serves several regions and a dense university ecosystem. This platform presents the region in three ways: to get to know it, to invest in it and to buy from it.">Biobío combina una de las principales bases industriales del país, un sistema multipuerto que sirve a varias regiones y un denso ecosistema universitario. Esta plataforma presenta la región de tres formas: para conocerla, para invertir en ella y para comprarle.</p>
-      <div class="rev"><b>Informe §1 Relato general · §2 Marca país</b> Propuesta de mensaje principal (validar con GORE y Marca Región). La portada sitúa a Biobío en Chile desde el primer pantallazo ("Región del Biobío · Chile" en hero y navegación). La paleta y el sello de marca país quedan pendientes de los lineamientos de InvestChile / Marca Chile antes del diseño final.</div>
     </div>
     <div class="relato-doors">
       <a href="#porque"><b data-en="Get to know it">Conocerla</b><span data-en="Why Biobío? · territory, economy, talent and connectivity">¿Por qué Biobío? · territorio, economía, talento y conectividad</span><i>→</i></a>
@@ -2840,7 +2806,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
 
 
 
-<div class="section-in"><div class="rev"><b>Informe §1 Estructura del sitio</b> El one page se divide en portada general + páginas propias por pilar (¿Por qué Biobío?, InvestBiobío, ExportBiobío). Cada página tiene URL propia (#porque, #invest, #export), lo que permite enlazar directo, medir y trabajar SEO por pilar. "Internacional" pasa a ¿Por qué Biobío? y "Marco normativo" a InvestBiobío.</div></div>
+<div class="section-in"></div>
 <!-- EVENTOS -->
 <section class="section events" id="eventos">
   <div class="section-in">
@@ -4363,25 +4329,10 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
 </div>
 <div class="page" data-page="invest">
 <!-- ════════════════════════════════════════════════════════════
-     INVESTBIOBÍO v3 · página propia (Informe InvestChile §3)
+     INVESTBIOBÍO v3 · página propia
      Recorrido: propuesta de valor → oportunidades → evidencia →
      cómo invertir y apoyo → contacto
      ════════════════════════════════════════════════════════════ -->
-
-<!-- MATRIZ DE IMPLEMENTACIÓN DEL INFORME (solo modo revisión) -->
-<section class="iv-impl rev-only" id="iv-implementacion">
-  <div class="section-in">
-    <div class="iv-impl-h">
-      <div>
-        <span class="lab">Uso interno · Modo revisión</span>
-        <h2>Implementación del informe InvestChile en InvestBiobío</h2>
-        <p>Cada tema del informe (§3, más los puntos de §1 y §2 que afectan a InvestBiobío), qué se hizo en este prototipo y qué queda pendiente, con quién debe resolverlo.</p>
-      </div>
-      <div class="iv-impl-score" id="ivImplScore"></div>
-    </div>
-    <div class="iv-impl-t" id="ivImplTable"></div>
-  </div>
-</section>
 
 <!-- 1 · PROPUESTA DE VALOR -->
 <section class="section invest iv-hero" id="invest">
@@ -4430,7 +4381,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
         <div class="iv-loc-txt">
           <b data-en="Biobío Region · Chile">Región del Biobío · Chile</b>
           <span data-en="South-central Chile, about 500 km south of Santiago, with direct access to the Pacific.">Centro-sur de Chile, a unos 500 km al sur de Santiago, con salida directa al Pacífico.</span>
-          <span class="iv-brand-slot rev-only">Espacio reservado para sello de marca país · pendiente de lineamientos</span>
         </div>
       </aside>
     </div>
@@ -4438,7 +4388,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
     <h2 class="iv-why-h" data-en="Four reasons to choose Biobío">Cuatro razones para elegir Biobío</h2>
     <div class="iv-reasons" id="ivReasons"></div>
     <p class="iv-reasons-src" data-en="The four reasons correspond to the differentiating factors defined in the Biobío Internationalisation Strategy (Corporación Desarrolla Biobío, April 2026).">Las cuatro razones corresponden a los aspectos diferenciadores definidos en la Estrategia de Internacionalización del Biobío (Corporación Desarrolla Biobío, abril de 2026).</p>
-    <div class="rev"><b>Informe §1 Relato · §3 Recorrido del inversionista</b> La propuesta de valor deja de ser una lista de cifras: se ordena en los 4 aspectos diferenciadores de la Estrategia de Internacionalización (conectividad, competitividad productiva, descarbonización, ecosistema académico), cada uno con una cifra que dice qué mide, período y fuente. Así el relato de InvestBiobío queda alineado con el documento estratégico de la Corporación.</div>
 
     <h2 class="iv-why-h" data-en="What is your case?">¿Cuál es su caso?</h2>
     <div class="iv-profiles">
@@ -4458,7 +4407,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
         <i data-en="Start →">Comenzar →</i>
       </a>
     </div>
-    <div class="rev"><b>Informe §3 Rol de InvestChile · Conversión</b> Tres puertas según el tipo de inversionista, para no generar confusión sobre quién atiende la inversión nacional. La tercera (empresas ya instaladas, inversión brownfield) viene del caso ACI Medellín de la Estrategia. Cada puerta lleva al formulario con el tipo de inversión ya marcado.</div>
   </div>
 </section>
 
@@ -4503,7 +4451,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
         <p class="iv-crit-leg"><span class="sc s2"></span> <span data-en="Met (2)">Cumple (2)</span> <span class="sc s1"></span> <span data-en="Partial (1)">Parcial (1)</span> <span class="sc s0"></span> <span data-en="Not yet (0)">Aún no (0)</span></p>
       </div>
     </details>
-    <div class="rev"><b>Informe §3 Priorización de oportunidades</b> La priorización ya no es visual sino explícita: 5 criterios (alineación con la Estrategia + los tres que nombra el informe: propuesta clara, evidencia suficiente, condiciones reales de promoción + contraparte responsable, que el informe exige para la cartera). La regla de corte es pública. Resultado: 3 apuestas (energía, bioeconomía, logística). Se agregó "Servicios globales y tecnológicos", alineado con la Estrategia (hub tecnológico) y con presencia de IED comprobable en el portafolio. Los puntajes son una propuesta: validar con GORE, InvestChile y gremios.</div>
 
     <div class="iv-pipeline">
       <div class="iv-pipe-ico">⌁</div>
@@ -4522,7 +4469,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
       </div>
       <span class="st st-disp" data-en="0 published">0 publicados</span>
     </div>
-    <div class="rev"><b>Informe §3 Cartera de proyectos · Credibilidad</b> Se distingue caracterización sectorial de oportunidad concreta, y se publican los requisitos para que un proyecto entre a la cartera. Estos 7 requisitos sirven también como plantilla para pedir proyectos a gremios, municipios y titulares.</div>
   </div>
 </section>
 
@@ -4545,14 +4491,12 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
       <button type="button" data-p="biobio">Biobío</button>
     </div>
     <div class="iv-loc-table" role="table" id="ivLocTable"></div>
-    <div class="rev"><b>Informe §1 Información comunal · §3 Localización de inversiones</b> Las comunas dejan de funcionar solo como fichas descriptivas: se cruzan con cada oportunidad y se pueden filtrar por provincia. La infraestructura portuaria se tomó de la Estrategia (Talcahuano, San Vicente, Lirquén, Penco, Coronel y Lota). Las celdas "Por levantar" deben venir de municipios y gremios (formulario municipal, secciones A–I).</div>
 
     <details class="iv-reg" id="ivReg">
       <summary><span data-en="Sources and validity of the figures">Fuentes y vigencia de las cifras</span> <small id="ivRegSum"></small></summary>
       <div class="iv-reg-t" id="ivRegTable" role="table"></div>
       <p class="iv-reg-f" data-en="Information reviewed: second half of 2026. Corporación Desarrolla Biobío validates and integrates figures from official sources; it does not produce its own figures. Suggested update: annually, or when the source publishes a new period.">Información revisada: segundo semestre de 2026. La Corporación Desarrolla Biobío valida e integra cifras de fuentes oficiales; no genera cifras propias. Actualización sugerida: anual, o cuando la fuente publique un nuevo período.</p>
     </details>
-    <div class="rev"><b>Informe §1 Actualización y fuentes · §3 Credibilidad de la oferta</b> Todas las cifras de InvestBiobío salen de un solo registro (el mismo que alimenta tarjetas y fichas), con período, fuente y estado. Esto permite ver qué cifras están por confirmar y mantener la sección con una carga razonable. Antes de publicar: confirmar las cifras marcadas en ámbar o retirarlas.</div>
 
     <!-- ═══ CONEXIÓN INDUSTRIAL · C4i (reemplaza el listado de empresas) ═══ -->
     <div class="ci-block fade-up">
@@ -4602,13 +4546,11 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
       <li><span class="n">2</span><h4 data-en="Information & guidance">Información y orientación</h4><p data-en="Validated sector and territorial data, and guidance on the regional ecosystem.">Datos sectoriales y territoriales validados, y orientación sobre el ecosistema regional.</p><span class="who cdbb">CDBB</span></li>
       <li><span class="n">3</span><h4 data-en="Ecosystem contacts">Contactos en el ecosistema</h4><p data-en="Connection with trade associations, municipalities, universities and potential partners or suppliers.">Conexión con gremios, municipios, universidades y potenciales socios o proveedores.</p><span class="who cdbb">CDBB</span></li>
       <li><span class="n">4</span><h4 data-en="Permits">Permisos</h4><p data-en="Processing is done with State agencies (SUPER, SEA). The region guides you on which permits apply.">La tramitación se hace ante los servicios del Estado (SUPER, SEA). La región orienta qué permisos aplican.</p><span class="who nac" data-en="State agencies">Servicios del Estado</span></li>
-      <li class="rev-only-flex"><span class="n">5</span><h4 data-en="Set-up & aftercare">Instalación y seguimiento</h4><p data-en="Follow-up once the project is in operation.">Acompañamiento una vez que el proyecto opera.</p><span class="who tbd" data-en="To be defined">Por definir</span></li>
     </ol>
 
     <h3 class="iv-h3 dark" data-en="Services for investors">Servicios para el inversionista</h3>
     <div class="iv-svc" id="ivSvc" role="table"></div>
     <p class="iv-svc-note" data-en="Only services with a defined responsible party are listed. Official procedures are always carried out with the competent State agency.">Solo se listan servicios con un responsable definido. Los trámites oficiales se realizan siempre ante el organismo del Estado competente.</p>
-    <div class="rev"><b>Informe §3 Servicios y acompañamiento</b> El catálogo dice qué recibe el inversionista, de quién y en qué estado está cada servicio. En la vista pública solo aparecen los servicios con responsable definido; los que están "por definir" (agenda y visita, apoyo en localización, acompañamiento posterior, instrumentos de financiamiento) solo se ven aquí, junto al caso de la Estrategia que los inspira. Definir sus responsables es la principal tarea pendiente para cerrar este punto.</div>
 
     <h3 class="iv-h3 dark" data-en="How CDBB and InvestChile work together">Cómo se articulan CDBB e InvestChile</h3>
     <div class="iv-flow">
@@ -4634,7 +4576,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
       </div>
       <a class="btn iv-btn-out" href="https://www.investchile.gob.cl/" target="_blank" rel="noopener">investchile.gob.cl ↗</a>
     </div>
-    <div class="rev"><b>Informe §3 Rol de InvestChile</b> Esquema de articulación propuesto: el inversionista extranjero puede entrar por InvestChile o por la Corporación; la inversión nacional y la expansión de empresas instaladas las atiende la Corporación. Debe validarse en la mesa de trabajo con InvestChile (protocolo de derivación, quién responde primero y cómo se informan entre sí).</div>
 
     <div class="iv-gain">
       <div class="iv-gain-h">
@@ -4652,7 +4593,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
       </p>
       <button class="iv-more" type="button" onclick="document.getElementById('normativo').classList.toggle('iv-open');this.classList.toggle('on')" data-en="See permit detail and sector navigator">Ver detalle de permisos y navegador sectorial</button>
     </div>
-    <div class="rev"><b>Informe §3 Marco normativo</b> Antes del detalle normativo se pone lo que gana el inversionista y lo que le facilita la región. El detalle completo se conserva como profundización desplegable y se reescribió con trato de usted.</div>
   </div>
 </section>
 
@@ -4868,7 +4808,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
         <li data-en="The regional team contacts you to understand your project.">El equipo regional le contacta para entender su proyecto.</li>
         <li data-en="If it is a foreign investment, we coordinate with InvestChile so you receive a single, consistent service.">Si es inversión extranjera, nos coordinamos con InvestChile para que reciba una atención única y coherente.</li>
       </ol>
-      <p class="rev-only iv-next-rev">Pendiente: definir el plazo de respuesta comprometido y el destino del formulario (correo institucional o CRM) antes de publicarlo.</p>
     </div>
     <form class="iv-form" id="ivForm" novalidate>
       <label><span data-en="Type of investment">Tipo de inversión</span>
@@ -4922,7 +4861,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
       <p class="iv-form-msg" id="ivFormMsg" role="status"></p>
     </form>
   </div>
-  <div class="section-in"><div class="rev"><b>Informe §3 Conversión y contacto · §1 Idioma</b> Un solo CTA ("Hable con el equipo InvestBiobío") en todo el recorrido. El formulario pide exactamente lo que indica el informe (empresa, país, sector, proyecto, etapa, necesidad de apoyo) más el tipo de inversión, que define si se coordina con InvestChile y se lo muestra al usuario. Desde cada ficha, "Me interesa esta oportunidad" llega con el sector y el proyecto ya completados. Toda la página funciona en inglés con el selector de idioma.</div></div>
+  <div class="section-in"></div>
 </section>
 </div>
 <footer class="footer" id="contacto">
@@ -6064,7 +6003,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script>
-/* ══════════ v3 · Router, InvestBiobío, i18n ES/EN, modo revisión ══════════ */
+/* ══════════ v3 · Router, InvestBiobío, i18n ES/EN ══════════ */
 (function(){
   let LANG = 'es';
   const T = (o) => (o && typeof o === 'object') ? (o[LANG] || o.es) : o;
@@ -6248,35 +6187,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Catálogo de servicios ── */
   const SVC = [
-    {s:{es:'Información territorial y sectorial validada',en:'Validated territorial and sector information'}, r:{es:'Datos con fuente, fichas de oportunidad y perfiles comunales.',en:'Sourced data, opportunity fact sheets and municipal profiles.'}, w:'CDBB · Plataforma Biobío', ok:true, b:'DatACI (ACI Medellín)'},
-    {s:{es:'Orientación inicial y derivación',en:'Initial guidance and referral'}, r:{es:'Una contraparte que entiende su proyecto y lo orienta al organismo que corresponde.',en:'A counterpart who understands your project and refers it to the right body.'}, w:'CDBB', ok:true, b:'One-stop shop (Invest Paraná)'},
-    {s:{es:'Vínculo con el ecosistema regional',en:'Links with the regional ecosystem'}, r:{es:'Contactos con gremios, municipios, universidades y potenciales proveedores.',en:'Contacts with trade associations, municipalities, universities and potential suppliers.'}, w:'CDBB', ok:true, b:'ACI Medellín'},
-    {s:{es:'Orientación sobre permisos',en:'Permit guidance'}, r:{es:'Qué servicios y permisos aplican a su sector. La tramitación se realiza en SUPER y SEA.',en:'Which agencies and permits apply to your sector. Processing is done through SUPER and SEA.'}, w:{es:'CDBB orienta · el Estado tramita',en:'CDBB guides · the State processes'}, ok:true, b:'ProCórdoba'},
-    {s:{es:'Facilitación de inversión extranjera',en:'Foreign investment facilitation'}, r:{es:'Promoción de Chile, información país y facilitación a nivel nacional.',en:'Promotion of Chile, country information and national-level facilitation.'}, w:'InvestChile', ok:true, b:'—'},
-    {s:{es:'Agenda a medida y visita a la región',en:'Tailored agenda and site visit'}, r:{es:'Reuniones con autoridades y contrapartes locales.',en:'Meetings with authorities and local counterparts.'}, w:{es:'Por definir',en:'To be defined'}, ok:false, b:'ProCórdoba (agendas a medida)'},
-    {s:{es:'Apoyo en localización y suelo',en:'Site and land support'}, r:{es:'Alternativas de emplazamiento e información de uso de suelo.',en:'Site alternatives and land-use information.'}, w:{es:'Por definir (municipios + CDBB)',en:'To be defined (municipalities + CDBB)'}, ok:false, b:'Invest Paraná'},
-    {s:{es:'Acompañamiento posterior y expansión',en:'Aftercare and expansion'}, r:{es:'Seguimiento a empresas instaladas y proyectos de reinversión.',en:'Follow-up with established companies and reinvestment projects.'}, w:{es:'Por definir',en:'To be defined'}, ok:false, b:'ACI Medellín (brownfield)'},
-    {s:{es:'Instrumentos de financiamiento',en:'Financing instruments'}, r:{es:'Mapa de instrumentos públicos aplicables al proyecto.',en:'Map of public instruments applicable to the project.'}, w:{es:'Por definir',en:'To be defined'}, ok:false, b:'Paraná Competitivo'}
+    {s:{es:'Información territorial y sectorial validada',en:'Validated territorial and sector information'}, r:{es:'Datos con fuente, fichas de oportunidad y perfiles comunales.',en:'Sourced data, opportunity fact sheets and municipal profiles.'}, w:'CDBB · Plataforma Biobío', ok:true},
+    {s:{es:'Orientación inicial y derivación',en:'Initial guidance and referral'}, r:{es:'Una contraparte que entiende su proyecto y lo orienta al organismo que corresponde.',en:'A counterpart who understands your project and refers it to the right body.'}, w:'CDBB', ok:true},
+    {s:{es:'Vínculo con el ecosistema regional',en:'Links with the regional ecosystem'}, r:{es:'Contactos con gremios, municipios, universidades y potenciales proveedores.',en:'Contacts with trade associations, municipalities, universities and potential suppliers.'}, w:'CDBB', ok:true},
+    {s:{es:'Orientación sobre permisos',en:'Permit guidance'}, r:{es:'Qué servicios y permisos aplican a su sector. La tramitación se realiza en SUPER y SEA.',en:'Which agencies and permits apply to your sector. Processing is done through SUPER and SEA.'}, w:{es:'CDBB orienta · el Estado tramita',en:'CDBB guides · the State processes'}, ok:true},
+    {s:{es:'Facilitación de inversión extranjera',en:'Foreign investment facilitation'}, r:{es:'Promoción de Chile, información país y facilitación a nivel nacional.',en:'Promotion of Chile, country information and national-level facilitation.'}, w:'InvestChile', ok:true},,,,
   ];
 
-  /* ── Matriz de implementación (modo revisión) ── */
-  const IMPL = [
-    ['§3','Rol y autonomía','Página y portada propias; propuesta de valor; 3 puertas por tipo de inversionista; CTA principal.','URL propia en el sitio definitivo (p. ej. /invest).','CDBB / desarrollo web',1],
-    ['§3','Recorrido del inversionista','Secuencia propuesta → oportunidades → evidencia → cómo invertir → contacto, con barra fija.','—','—',2],
-    ['§3','Priorización de oportunidades','Matriz de 5 criterios con regla de corte pública; 3 apuestas priorizadas.','Validar criterios y puntajes.','GORE · InvestChile · gremios',1],
-    ['§3','Datos en las tarjetas','Cada cifra con qué mide, unidad, período y fuente; separaciones alineadas.','Confirmar las cifras en ámbar del registro de fuentes.','CDBB con fuentes oficiales',1],
-    ['§3','Ficha de oportunidad','Ficha estándar de 10 campos con nivel de completitud, impresión y CTA prellenado.','Completar campos “por levantar”.','Gremios · municipios',1],
-    ['§3','Cartera de proyectos','Estado “Disponible” reservado; 7 requisitos públicos para entrar a la cartera.','Identificar primeros proyectos con titular y contraparte.','CDBB · titulares',1],
-    ['§3','Portafolio de 78 empresas','Objetivo: presencia de IED; ficha reducida (empresa, sector, país); nacionales y orígenes dudosos ocultos.','Validar origen de 5 empresas y la información con cada empresa.','CDBB',1],
-    ['§3','Localización de inversiones','Tabla oportunidad × territorio × infraestructura × ecosistema, con filtro por provincia.','Datos comunales del formulario municipal (A–I).','Municipios',1],
-    ['§3','Marco normativo','“Qué gana su proyecto” antes del detalle; trato de usted.','Revisión jurídica del texto.','Asesoría legal',1],
-    ['§3','Servicios y acompañamiento','Catálogo con responsable; servicios sin responsable no se publican.','Definir responsables de 4 servicios.','CDBB · GORE · municipios',1],
-    ['§3','Conversión y contacto','CTA único; formulario con los campos pedidos + tipo de inversión; “qué pasa después”.','Conectar destino del formulario y fijar plazo de respuesta.','CDBB',1],
-    ['§3','Credibilidad de la oferta','Estados Disponible / En desarrollo / Referencial; registro de fuentes; fecha de revisión.','Protocolo de actualización (quién y cada cuánto).','CDBB',1],
-    ['§3','Rol de InvestChile','Esquema de articulación; inversión nacional atendida por CDBB.','Validar protocolo de derivación.','Mesa CDBB–InvestChile',1],
-    ['§1','Idioma','InvestBiobío completo en inglés.','Revisión de la traducción por un hablante nativo; resto del sitio.','CDBB',1],
-    ['§2','Nombre y marca país','InvestBiobío en todo el sitio; “Región del Biobío · Chile”; espacio para sello.','Lineamientos de marca país y paleta.','InvestChile · Marca Chile',1]
-  ];
 
   function meta(m){ if(m.p===PC && m.s===PC) return [T(m.u), LANG==='en'?'period and source to be confirmed':'período y fuente por confirmar'].filter(Boolean).join(' · '); return [T(m.u), m.p===PC?(LANG==='en'?'period to be confirmed':'período por confirmar'):T(m.p), m.s===PC?(LANG==='en'?'source to be confirmed':'fuente por confirmar'):T(m.s)].filter(Boolean).join(' · '); }
   function fv(v){ if(LANG==='es') return v; return v.replace(/\d{1,3}(?:\.\d{3})*(?:,\d+)?/g, n=>n.replace(/\./g,'#').replace(',', '.').replace(/#/g,',')).replace(/ MM\b/g,' M').replace(/^\+(\d+) mil$/,'$1k+').replace(/^(\d+) mil\+$/,'$1k+').replace(/^2°$/,'2nd'); }
@@ -6326,17 +6243,9 @@ document.addEventListener('DOMContentLoaded', () => {
     $('ivRegTable').innerHTML = `<div class="rg h">${RH.map(h=>`<div>${h}</div>`).join('')}</div>` +
       reg.map(x=>`<div class="rg${x.m.pend?' pend':''}"><div class="v" data-l="${RH[0]}">${fv(x.m.v)}</div><div data-l="${RH[1]}">${T(x.m.w)}</div><div data-l="${RH[2]}">${T(x.o)}</div><div data-l="${RH[3]}">${T(x.m.p)}</div><div data-l="${RH[4]}">${T(x.m.s)}</div><div data-l="${RH[5]}"><span class="rgst">${x.m.pend?(LANG==='en'?'To be confirmed':'Por confirmar'):(LANG==='en'?'Sourced':'Con fuente')}</span></div></div>`).join('');
     /* servicios */
-    const SH = LANG==='en' ? ['Service','What you receive','Responsible','Status','Reference case'] : ['Servicio','Qué recibe','Responsable','Estado','Caso de referencia'];
-    $('ivSvc').innerHTML = `<div class="sv h"><div>${SH[0]}</div><div>${SH[1]}</div><div>${SH[2]}</div><div class="rev-col">${SH[3]}</div><div class="rev-col">${SH[4]}</div></div>` +
-      SVC.map(v=>`<div class="sv${v.ok?'':' rev-only-grid'}"><div class="n" data-l="${SH[0]}">${T(v.s)}</div><div data-l="${SH[1]}">${T(v.r)}</div><div data-l="${SH[2]}"><span class="who ${v.ok?(v.w==='InvestChile'?'nac':'cdbb'):'tbd'}">${T(v.w)}</span></div><div class="rev-col" data-l="${SH[3]}">${v.ok?'Definido':'<b class="tbdt">Por definir</b>'}</div><div class="rev-col" data-l="${SH[4]}">${v.b}</div></div>`).join('');
-    /* implementación */
-    if($('ivImplTable')){
-      const done = IMPL.filter(r=>r[5]===2).length;
-      $('ivImplScore').innerHTML = `<b>${IMPL.length}</b><span>temas abordados</span><b>${IMPL.filter(r=>r[3]!=='—').length}</b><span>con tareas pendientes</span>`;
-      $('ivImplTable').innerHTML = `<div class="im h"><div>§</div><div>Tema del informe</div><div>Qué se hizo</div><div>Pendiente</div><div>Quién</div></div>` +
-        IMPL.map(r=>`<div class="im"><div class="sec">${r[0]}</div><div class="t">${r[1]}</div><div>${r[2]}</div><div class="${r[3]==='—'?'':'pend'}">${r[3]}</div><div>${r[4]}</div></div>`).join('');
-      void done;
-    }
+    const SH = LANG==='en' ? ['Service','What you receive','Responsible'] : ['Servicio','Qué recibe','Responsable'];
+    $('ivSvc').innerHTML = `<div class="sv h"><div>${SH[0]}</div><div>${SH[1]}</div><div>${SH[2]}</div></div>` +
+      SVC.map(v=>`<div class="sv"><div class="n" data-l="${SH[0]}">${T(v.s)}</div><div data-l="${SH[1]}">${T(v.r)}</div><div data-l="${SH[2]}"><span class="who ${v.ok?(v.w==='InvestChile'?'nac':'cdbb'):'tbd'}">${T(v.w)}</span></div></div>`).join('');
   }
 
   /* ── Ficha estándar ── */
@@ -6491,17 +6400,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }), {rootMargin:'-45% 0px -50% 0px'});
   ['invest','iv-oportunidades','iv-evidencia','iv-apoyo','normativo','iv-contacto'].forEach(id => { const el=$(id); el && stepIO.observe(el); });
 
-  /* ── Modo revisión ── */
-  const rb = document.createElement('button');
-  rb.className = 'rev-btn'; rb.type = 'button';
-  rb.textContent = 'Cambios del informe InvestChile';
-  rb.addEventListener('click', () => {
-    const on = document.body.classList.toggle('review');
-    try{ localStorage.setItem('pbRev', on?'1':'0'); }catch(_){}
-    if(on && current==='invest' && window.scrollY < 200) location.hash = 'iv-implementacion';
-  });
-  document.body.appendChild(rb);
-  try{ if(localStorage.getItem('pbRev')==='1') document.body.classList.add('review'); }catch(_){}
 
   renderAll();
   setupPortfolio();
