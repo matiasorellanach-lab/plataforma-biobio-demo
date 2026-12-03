@@ -2153,6 +2153,68 @@ section { scroll-margin-top: 80px; }
 .cl-t.b{ fill:var(--verde-claro); font-weight:700; font-size:12px; }
 @media (prefers-reduced-motion: reduce){ .cl-pulse{ animation:none; display:none; } }
 
+/* Perfil del territorio: del Pacífico a los Andes (portada) */
+.territorio{
+  position:relative; overflow:hidden; color:#fff;
+  padding:104px 0 0;
+  background:
+    radial-gradient(ellipse at 88% 18%, rgba(111,185,227,.16), transparent 55%),
+    linear-gradient(180deg, #09203A 0%, #0D2C4B 55%, #123E66 100%);
+}
+.tr-head{ max-width:var(--maxw); margin:0 auto; padding:0 var(--pad-x); display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:56px; align-items:end; }
+.tr-head h2{ font-family:var(--serif); font-weight:500; font-size:clamp(34px,4.4vw,58px); line-height:1.04; letter-spacing:-.02em; color:#fff; max-width:15ch; }
+.tr-head p{ font-size:17px; line-height:1.65; color:rgba(255,255,255,.74); max-width:52ch; }
+.tr-stage{ position:relative; max-width:1440px; margin:56px auto 0; display:flex; flex-direction:column; }
+.tr-stops{ order:-1; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+.tr-stops li{ padding:0 14px; display:flex; justify-content:center; }
+.tr-stops a{ display:block; max-width:220px; padding:14px 6px 18px; text-decoration:none; color:#fff; border-radius:12px; transition:background .2s; }
+.tr-stops a:hover, .tr-stops a:focus-visible{ background:rgba(255,255,255,.06); text-decoration:none; }
+.tr-where{ display:block; font-size:12.5px; color:rgba(255,255,255,.55); line-height:1.35; }
+.tr-stops b{ display:block; font-family:var(--serif); font-weight:500; font-size:clamp(20px,1.9vw,26px); line-height:1.15; margin:4px 0 8px; color:#fff; }
+.tr-fact{ display:block; font-size:13.5px; line-height:1.5; color:rgba(255,255,255,.78); }
+.tr-stops a:hover b{ color:var(--verde-claro); }
+.tr-svg{ display:block; width:100%; height:auto; margin-top:-6px; }
+.tr-waves{ fill:none; stroke:rgba(255,255,255,.22); stroke-width:1.2; }
+.tr-ridge{ stroke:rgba(255,255,255,.22); stroke-width:1; }
+.tr-river{ fill:none; stroke:#8ED0F2; stroke-width:3; stroke-linecap:round; }
+.tr-river-glow{ fill:none; stroke:#6FB9E3; stroke-width:7; stroke-linecap:round; opacity:.35; }
+.tr-crane, .tr-tower{ fill:none; stroke:rgba(255,255,255,.5); stroke-width:1.4; stroke-linecap:round; }
+.tr-cable{ fill:none; stroke:rgba(255,255,255,.28); stroke-width:.8; }
+.tr-bld{ fill:#1B4C78; stroke:rgba(255,255,255,.3); stroke-width:.6; }
+.tr-win{ fill:#F4D58A; opacity:.85; }
+.tr-tree{ fill:#2E6B4A; stroke:rgba(168,201,125,.55); stroke-width:.6; }
+.tr-field{ fill:none; stroke:rgba(168,201,125,.55); stroke-width:1.4; stroke-dasharray:6 4; }
+.tr-pin line{ stroke:rgba(255,255,255,.28); stroke-width:1; stroke-dasharray:3 5; }
+.tr-pin circle{ fill:#fff; stroke:var(--verde-corp); stroke-width:3; }
+.tr-sea{ font-family:var(--sans); font-size:12px; fill:rgba(255,255,255,.55); }
+.tr-peak{ font-family:var(--sans); font-size:12px; fill:rgba(255,255,255,.7); }
+.tr-note{ position:absolute; right:var(--pad-x); bottom:14px; margin:0; font-size:11.5px; color:rgba(255,255,255,.45); }
+
+/* Momento orquestado: el río se dibuja desde la cordillera al mar y cada tramo aparece cuando el agua pasa */
+.territorio.tr-ready .tr-river{ stroke-dasharray:1; stroke-dashoffset:1; }
+.territorio.tr-ready .tr-river-glow{ opacity:0; }
+.territorio.tr-ready .tr-pin, .territorio.tr-ready .tr-stops li{ opacity:0; transform:translateY(8px); }
+.territorio.is-drawn .tr-river{ animation:trFlow 2.6s cubic-bezier(.45,.05,.35,1) forwards; }
+.territorio.is-drawn .tr-river-glow{ transition:opacity 1s 2.2s; opacity:.35; }
+.territorio.is-drawn .tr-pin, .territorio.is-drawn .tr-stops li{ transition:opacity .6s ease, transform .6s ease; transition-delay:calc(var(--d) * .5s + .2s); opacity:1; transform:none; }
+@keyframes trFlow{ to{ stroke-dashoffset:0; } }
+
+@media (max-width:900px){
+  .tr-head{ grid-template-columns:minmax(0,1fr); gap:18px; }
+  .tr-stage{ margin-top:36px; }
+  .tr-stops{ order:1; grid-template-columns:minmax(0,1fr); padding:8px var(--pad-x) 56px; background:#0F3354; }
+  .tr-stops li{ justify-content:flex-start; padding:0; border-top:1px solid rgba(255,255,255,.1); }
+  .tr-stops a{ max-width:none; width:100%; padding:16px 0; }
+  .tr-pin line{ display:none; }
+  .tr-note{ position:static; padding:0 var(--pad-x) 20px; background:#0F3354; }
+  .tr-sea{ font-size:22px; }
+  .tr-peak{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .territorio .tr-river{ animation:none !important; stroke-dashoffset:0 !important; }
+  .territorio .tr-pin, .territorio .tr-stops li, .territorio .tr-river-glow{ transition:none !important; }
+}
+
 /* Banner Conexión Industrial · C4i */
 .ci-block{ position:relative; z-index:2; margin-top:72px; }
 .ci-banner{
@@ -2754,38 +2816,110 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
   </div>
 </section>
 
-<section id="pilares">
-  <div class="section-head">
-    <span class="eyebrow">Tres puertas de entrada</span>
-    <h2>Una sola plataforma, <em>tres puertas de entrada</em>.</h2>
-    <p>Cada pilar responde a un usuario distinto —quien evalúa el territorio, quien busca proveedores exportadores y quien proyecta una inversión— con datos verificados de fuentes oficiales.</p>
+<section class="territorio" id="territorio" aria-labelledby="trTitle">
+  <div class="tr-head">
+    <h2 id="trTitle" data-en="From the Pacific to the Andes in under 200 km">Del Pacífico a los Andes en menos de 200 km</h2>
+    <p data-en="The region follows the course of the Biobío River: ports on the coast, university cities, forests, a farming valley and energy in the mountains. Each stretch of the territory explains part of what Biobío produces and exports.">La región sigue el curso del río Biobío: puertos en la costa, ciudades universitarias, bosques, un valle agrícola y energía en la cordillera. Cada tramo del territorio explica una parte de lo que Biobío produce y exporta.</p>
   </div>
-  <div class="pilares">
-    <article class="pilar" style="--pcolor:#2A8DC8">
-      <div class="pilar-icon2">
-        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-      </div>
-      <h3>¿Por qué Biobío?</h3>
-      <p>La carta de presentación territorial: PIB regional, infraestructura portuaria, capital humano, certificaciones, ventajas naturales y datos macroeconómicos verificados. El punto de partida para entender la región.</p>
-      <a href="#porque">Conocer la región</a>
-    </article>
-    <article class="pilar" style="--pcolor:#0E2A4A">
-      <div class="pilar-icon2">
-        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
-      </div>
-      <h3>ExportBiobío</h3>
-      <p>Vitrina de la oferta exportadora regional articulada con ProChile: directorio de empresas, mercados objetivo, certificaciones internacionales y programas de internacionalización para mipymes y grandes exportadores.</p>
-      <a href="#export">Ir a ExportBiobío</a>
-    </article>
-    <article class="pilar" style="--pcolor:#7AB648">
-      <div class="pilar-icon2">
-        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M6 21V9m4 12V5m4 16v-8m4 8V3"/></svg>
-      </div>
-      <h3>InvestBiobío</h3>
-      <p>Para quien proyecta una inversión: propuesta de valor, oportunidades priorizadas con su evidencia, cómo invertir y qué apoyo ofrece la región, en coordinación con InvestChile.</p>
-      <a href="#invest">Ir a InvestBiobío</a>
-    </article>
+  <div class="tr-stage">
+        <svg class="tr-svg" viewBox="0 36 1200 384" role="img" aria-labelledby="trSvgT">
+          <title id="trSvgT">Perfil esquemático de la Región del Biobío, del océano Pacífico a la cordillera de los Andes, siguiendo el río Biobío</title>
+          <defs>
+            <linearGradient id="trSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F5E8C"/><stop offset="1" stop-color="#0A2240"/></linearGradient>
+            <linearGradient id="trRidge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B6597"/><stop offset="1" stop-color="#143F66"/></linearGradient>
+            <linearGradient id="trFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4E78"/><stop offset="1" stop-color="#12385C"/></linearGradient>
+            <filter id="trGlow" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect x="0" y="360" width="96" height="60" fill="url(#trSea)"/>
+          <path class="tr-waves" d="M6,372 q8,-4 16,0 t16,0 t16,0 t16,0 t16,0 M14,386 q8,-4 16,0 t16,0 t16,0 t16,0 M6,400 q8,-4 16,0 t16,0 t16,0 t16,0 t16,0"/>
+          <path d="M380,360 L380,347.9 L460,329.8 L520,311.7 L580,289.5 L640,307.6 L720,333.8 L800,337.8 L900,329.8 L960,279.4 L1000,208.9 L1040,148.5 L1075,98.2 L1100,108.2 L1130,73 L1160,128.4 L1200,98.2 L1200,420 L380,420 Z" fill="url(#trFar)" opacity=".75"/>
+          <path d="M90,360 L90,360 L110,359 L150,357.5 L200,356 L260,352.4 L320,354.5 L380,353 L430,343.9 L490,321.7 L550,303.6 L600,297.6 L650,305.6 L700,327.8 L750,342.9 L800,345.9 L840,345.9 L890,342.9 L930,333.8 L970,307.6 L1010,249.2 L1050,178.7 L1080,128.4 L1110,60 L1140,118.3 L1170,93.1 L1200,138.4 L1200,420 L90,420 Z" fill="url(#trRidge)" class="tr-ridge"/>
+          <path d="M1086,120.3 L1110,60 L1131,106.2 L1120,102.2 L1110,111.3 L1098,104.2 Z M1158,102.2 L1170,93.1 L1184,111.3 L1172,106.2 Z" fill="#E8F1F8" opacity=".9"/>
+          <g class="tr-deco" aria-hidden="true">
+            <path class="tr-crane" d="M99,359.3 L101,325.3 M109,359.3 L107,325.3 M92,325.3 L120,325.3 M92,329.3 L101,325.3 M107,325.3 L113,335.3"/>
+            <path class="tr-crane" d="M123,358.3 L125,324.3 M133,358.3 L131,324.3 M116,324.3 L144,324.3 M116,328.3 L125,324.3 M131,324.3 L137,334.3"/>
+            <path class="tr-crane" d="M147,357.4 L149,323.4 M157,357.4 L155,323.4 M140,323.4 L168,323.4 M140,327.4 L149,323.4 M155,323.4 L161,333.4"/>
+            <rect class="tr-bld" x="296" y="339.8" width="9" height="14"/>
+            <rect class="tr-bld" x="306" y="332.1" width="9" height="22"/>
+            <rect class="tr-bld" x="318" y="342.4" width="9" height="12"/>
+            <rect class="tr-bld" x="328" y="324.2" width="9" height="30"/>
+            <rect class="tr-bld" x="340" y="335.9" width="9" height="18"/>
+            <rect class="tr-bld" x="350" y="313.6" width="9" height="40"/>
+            <rect class="tr-bld" x="362" y="329.3" width="9" height="24"/>
+            <rect class="tr-bld" x="374" y="337" width="9" height="16"/>
+            <rect class="tr-bld" x="384" y="323.5" width="9" height="28"/>
+            <rect class="tr-bld" x="396" y="337.3" width="9" height="12"/>
+            <rect class="tr-bld" x="406" y="327.5" width="9" height="20"/>
+            <rect class="tr-bld" x="418" y="335.3" width="9" height="10"/>
+            <rect class="tr-win" x="355" y="341.6" width="2.4" height="2.4"/>
+            <rect class="tr-win" x="355" y="331.6" width="2.4" height="2.4"/>
+            <rect class="tr-win" x="333" y="342.1" width="2.4" height="2.4"/>
+            <rect class="tr-win" x="389" y="341.3" width="2.4" height="2.4"/>
+            <rect class="tr-win" x="311" y="344.3" width="2.4" height="2.4"/>
+            <rect class="tr-win" x="367" y="338.9" width="2.4" height="2.4"/>
+            <path class="tr-tree" d="M448,328.2 L452.2,338.2 L443.8,338.2 Z"/>
+            <path class="tr-tree" d="M457,323.9 L461.2,334.9 L452.8,334.9 Z"/>
+            <path class="tr-tree" d="M466,319.6 L470.2,331.6 L461.8,331.6 Z"/>
+            <path class="tr-tree" d="M475,315.3 L479.2,328.3 L470.8,328.3 Z"/>
+            <path class="tr-tree" d="M484,310.9 L488.2,324.9 L479.8,324.9 Z"/>
+            <path class="tr-tree" d="M493,306.8 L497.2,321.8 L488.8,321.8 Z"/>
+            <path class="tr-tree" d="M502,309.1 L506.2,319.1 L497.8,319.1 Z"/>
+            <path class="tr-tree" d="M511,305.4 L515.2,316.4 L506.8,316.4 Z"/>
+            <path class="tr-tree" d="M520,301.7 L524.2,313.7 L515.8,313.7 Z"/>
+            <path class="tr-tree" d="M529,297.9 L533.2,310.9 L524.8,310.9 Z"/>
+            <path class="tr-tree" d="M538,294.2 L542.2,308.2 L533.8,308.2 Z"/>
+            <path class="tr-tree" d="M547,290.5 L551.2,305.5 L542.8,305.5 Z"/>
+            <path class="tr-tree" d="M556,293.9 L560.2,303.9 L551.8,303.9 Z"/>
+            <path class="tr-tree" d="M565,291.8 L569.2,302.8 L560.8,302.8 Z"/>
+            <path class="tr-tree" d="M574,289.7 L578.2,301.7 L569.8,301.7 Z"/>
+            <path class="tr-tree" d="M583,287.6 L587.2,300.6 L578.8,300.6 Z"/>
+            <path class="tr-tree" d="M592,285.5 L596.2,299.5 L587.8,299.5 Z"/>
+            <path class="tr-tree" d="M601,283.7 L605.2,298.7 L596.8,298.7 Z"/>
+            <path class="tr-tree" d="M610,290.2 L614.2,300.2 L605.8,300.2 Z"/>
+            <path class="tr-tree" d="M619,290.6 L623.2,301.6 L614.8,301.6 Z"/>
+            <path class="tr-tree" d="M628,291.1 L632.2,303.1 L623.8,303.1 Z"/>
+            <path class="tr-tree" d="M637,291.5 L641.2,304.5 L632.8,304.5 Z"/>
+            <path class="tr-tree" d="M646,292 L650.2,306 L641.8,306 Z"/>
+            <path class="tr-tree" d="M655,293.8 L659.2,308.8 L650.8,308.8 Z"/>
+            <path class="tr-tree" d="M664,302.8 L668.2,312.8 L659.8,312.8 Z"/>
+            <path class="tr-tree" d="M673,305.8 L677.2,316.8 L668.8,316.8 Z"/>
+            <path class="tr-tree" d="M682,308.8 L686.2,320.8 L677.8,320.8 Z"/>
+            <path class="tr-tree" d="M691,311.8 L695.2,324.8 L686.8,324.8 Z"/>
+            <path class="tr-tree" d="M700,314.8 L704.2,328.8 L695.8,328.8 Z"/>
+            <path class="tr-tree" d="M709,316.5 L713.2,331.5 L704.8,331.5 Z"/>
+            <path class="tr-field" d="M752,347 L900,344.6"/>
+            <path class="tr-field" d="M758,352.4 L890,351.9"/>
+            <path class="tr-field" d="M764,357.7 L880,357.5"/>
+            <path class="tr-tower" d="M985,278.4 L990,254.4 L995,278.4 M983,259.4 L997,259.4"/>
+            <path class="tr-tower" d="M935,327.3 L940,303.3 L945,327.3 M933,308.3 L947,308.3"/>
+            <path class="tr-tower" d="M885,342.9 L890,318.9 L895,342.9 M883,323.9 L897,323.9"/>
+            <path class="tr-tower" d="M841,345.5 L846,321.5 L851,345.5 M839,326.5 L853,326.5"/>
+            <path class="tr-cable" d="M983,259.4 Q965,315.3 947,308.3"/>
+            <path class="tr-cable" d="M933,308.3 Q915,330.9 897,323.9"/>
+            <path class="tr-cable" d="M883,323.9 Q868,333.5 853,326.5"/>
+          </g>
+          <path d="M90,360 L200,356 L400,353 L600,350 L800,344 L900,338 L1000,322 L1100,300 L1200,286 L1200,420 L90,420 Z" fill="#0F3354"/>
+          <path class="tr-river-glow" d="M1200,288 C1150,296 1120,300 1090,305 S1010,322 960,330 S880,340 820,344 S640,349 560,351 S360,354 260,356 S140,359 88,361" filter="url(#trGlow)"/>
+          <path class="tr-river" d="M1200,288 C1150,296 1120,300 1090,305 S1010,322 960,330 S880,340 820,344 S640,349 560,351 S360,354 260,356 S140,359 88,361" pathLength="1"/>
+          <g class="tr-pins">
+            <g class="tr-pin" style="--d:4"><line x1="120" y1="0" x2="120" y2="359"/><circle cx="120" cy="359" r="5"/></g>
+            <g class="tr-pin" style="--d:3"><line x1="360" y1="0" x2="360" y2="354"/><circle cx="360" cy="354" r="5"/></g>
+            <g class="tr-pin" style="--d:2"><line x1="600" y1="0" x2="600" y2="297.6"/><circle cx="600" cy="297.6" r="5"/></g>
+            <g class="tr-pin" style="--d:1"><line x1="840" y1="0" x2="840" y2="343"/><circle cx="840" cy="343" r="5"/></g>
+            <g class="tr-pin" style="--d:0"><line x1="1080" y1="0" x2="1080" y2="128.4"/><circle cx="1080" cy="128.4" r="5"/></g>
+          </g>
+          <text class="tr-sea" x="12" y="352">Pacífico</text>
+          <text class="tr-peak" x="1110" y="50" text-anchor="middle">Volcán Antuco · 2.979 m</text>
+        </svg>
+    <ol class="tr-stops">
+      <li style="--d:4"><a href="#export"><span class="tr-where" data-en="Coast · San Vicente, Lirquén, Coronel">Costa · San Vicente, Lirquén, Coronel</span><b data-en="Ports">Puertos</b><span class="tr-fact" data-en="26.2 million tonnes moved in 2025 through 10 terminals in three bays.">26,2 millones de toneladas movilizadas en 2025 por 10 terminales en tres bahías.</span></a></li>
+      <li style="--d:3"><a href="#porque"><span class="tr-where" data-en="Greater Concepción">Gran Concepción</span><b data-en="Knowledge">Conocimiento</b><span class="tr-fact" data-en="8+ universities and over 160,000 higher-education students.">Más de 8 universidades y 160 mil estudiantes de educación superior.</span></a></li>
+      <li style="--d:2"><a href="#export"><span class="tr-where" data-en="Coastal Range">Cordillera de la Costa</span><b data-en="Forests">Bosques</b><span class="tr-fact" data-en="Forestry accounts for 60.2% of regional exports.">El sector forestal aporta el 60,2 % de las exportaciones regionales.</span></a></li>
+      <li style="--d:1"><a href="#invest"><span class="tr-where" data-en="Central valley · Los Ángeles">Valle central · Los Ángeles</span><b data-en="Agrifood">Agroindustria</b><span class="tr-fact" data-en="Cereals, dairy, fruit and berries for export markets.">Cereales, lácteos, frutales y berries para mercados de exportación.</span></a></li>
+      <li style="--d:0"><a href="#invest"><span class="tr-where" data-en="Andes">Cordillera de los Andes</span><b data-en="Energy">Energía</b><span class="tr-fact" data-en="Ralco, Pangue and El Toro add more than 1,600 MW of hydropower.">Ralco, Pangue y El Toro suman más de 1.600 MW de generación hídrica.</span></a></li>
+    </ol>
   </div>
+  <p class="tr-note" data-en="Schematic profile; vertical scale exaggerated.">Perfil esquemático; escala vertical exagerada.</p>
 </section>
 
 <section class="alianza" id="alianza">
@@ -2806,7 +2940,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
 
 
 
-<div class="section-in"></div>
 <!-- EVENTOS -->
 <section class="section events" id="eventos">
   <div class="section-in">
@@ -4334,6 +4467,8 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
      cómo invertir y apoyo → contacto
      ════════════════════════════════════════════════════════════ -->
 
+
+
 <!-- 1 · PROPUESTA DE VALOR -->
 <section class="section invest iv-hero" id="invest">
   <div class="section-in">
@@ -4861,7 +4996,6 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--azul-corp); outli
       <p class="iv-form-msg" id="ivFormMsg" role="status"></p>
     </form>
   </div>
-  <div class="section-in"></div>
 </section>
 </div>
 <footer class="footer" id="contacto">
@@ -6195,6 +6329,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
 
+
   function meta(m){ if(m.p===PC && m.s===PC) return [T(m.u), LANG==='en'?'period and source to be confirmed':'período y fuente por confirmar'].filter(Boolean).join(' · '); return [T(m.u), m.p===PC?(LANG==='en'?'period to be confirmed':'período por confirmar'):T(m.p), m.s===PC?(LANG==='en'?'source to be confirmed':'fuente por confirmar'):T(m.s)].filter(Boolean).join(' · '); }
   function fv(v){ if(LANG==='es') return v; return v.replace(/\d{1,3}(?:\.\d{3})*(?:,\d+)?/g, n=>n.replace(/\./g,'#').replace(',', '.').replace(/#/g,',')).replace(/ MM\b/g,' M').replace(/^\+(\d+) mil$/,'$1k+').replace(/^(\d+) mil\+$/,'$1k+').replace(/^2°$/,'2nd'); }
   function score(o){ return o.crit.reduce((a,b)=>a+b,0); }
@@ -6246,6 +6381,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const SH = LANG==='en' ? ['Service','What you receive','Responsible'] : ['Servicio','Qué recibe','Responsable'];
     $('ivSvc').innerHTML = `<div class="sv h"><div>${SH[0]}</div><div>${SH[1]}</div><div>${SH[2]}</div></div>` +
       SVC.map(v=>`<div class="sv"><div class="n" data-l="${SH[0]}">${T(v.s)}</div><div data-l="${SH[1]}">${T(v.r)}</div><div data-l="${SH[2]}"><span class="who ${v.ok?(v.w==='InvestChile'?'nac':'cdbb'):'tbd'}">${T(v.w)}</span></div></div>`).join('');
+
   }
 
   /* ── Ficha estándar ── */
@@ -6409,6 +6545,18 @@ document.addEventListener('DOMContentLoaded', () => {
 <script>
 /* La transición entre páginas solo corre en cambios de página, no en la carga inicial */
 window.addEventListener('hashchange', () => document.body.classList.add('pg-ready'), { once:true });
+
+/* Perfil del territorio: el río se dibuja al entrar en pantalla */
+(function(){
+  const tr = document.getElementById('territorio');
+  if(!tr || !('IntersectionObserver' in window)) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  tr.classList.add('tr-ready');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ tr.classList.add('is-drawn'); io.disconnect(); }
+  }), { threshold:.35 });
+  io.observe(tr.querySelector('.tr-stage'));
+})();
 
 /* Contador animado de las cifras del hero */
 (function(){
